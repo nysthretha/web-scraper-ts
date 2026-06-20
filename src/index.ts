@@ -1,4 +1,5 @@
 import { crawlSiteAsync } from "./crawl";
+import { writeJSONReport } from "./report";
 
 async function main() {
   const args = process.argv.slice(2);
@@ -43,7 +44,6 @@ async function main() {
     `Starting crawl of: ${baseURL} (maxConcurrency=${maxConcurrency}, maxPages=${maxPages})`,
   );
   const pages = await crawlSiteAsync(baseURL, maxConcurrency, maxPages);
-  console.log(pages);
 
   console.log("Finished crawling.");
   const firstPage = Object.values(pages)[0];
@@ -52,6 +52,8 @@ async function main() {
       `First page record: ${firstPage["url"]} - ${firstPage["heading"]}`,
     );
   }
+
+  writeJSONReport(pages);
   // Let the process exit naturally so buffered stdout fully flushes.
   // Calling process.exit(0) here can truncate large piped output.
 }
