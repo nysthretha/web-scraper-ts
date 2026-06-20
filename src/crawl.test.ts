@@ -180,7 +180,7 @@ test("extractPageData pulls all fields from a full page", () => {
     </html>`;
   expect(extractPageData(html, pageURL)).toEqual({
     url: pageURL,
-    h1: "Welcome to Boot.dev",
+    heading: "Welcome to Boot.dev",
     first_paragraph: "Learn to code by building real projects.",
     outgoing_links: ["https://blog.boot.dev/learn", "https://other.com/about"],
     image_urls: ["https://blog.boot.dev/logo.png", "https://other.com/banner.jpg"],
@@ -192,7 +192,7 @@ test("extractPageData uses empty defaults when content is missing", () => {
   const html = "<html><body></body></html>";
   expect(extractPageData(html, pageURL)).toEqual({
     url: pageURL,
-    h1: "",
+    heading: "",
     first_paragraph: "",
     outgoing_links: [],
     image_urls: [],
